@@ -961,5 +961,101 @@
       "difference": "Grafika wydania podanego w katalogu.",
       "alternative": ""
     }
+  },
+  {
+    "id": "pulapki-myslenia",
+    "number": 21,
+    "category": "Produkt i strategia",
+    "title": "Pułapki myślenia",
+    "subtitle": "O myśleniu szybkim i wolnym",
+    "authors": [
+      "Daniel Kahneman"
+    ],
+    "credit": "Authors",
+    "edition": "Wydanie polskie, oprawa miękka",
+    "year": 2026,
+    "isbn": "9788368625684",
+    "publisher": "Media Rodzina",
+    "description": "Kahneman zestawia szybkie, intuicyjne myślenie z wolniejszym namysłem. Pokazuje, jak heurystyki i błędy poznawcze wpływają na ocenę ryzyka, osądy i codzienne decyzje.",
+    "topics": [
+      "System 1 i System 2",
+      "Heurystyki i błędy poznawcze",
+      "Podejmowanie decyzji"
+    ],
+    "official": "https://www.mediarodzina.pl/produkt/pulapki-myslenia/",
+    "editionSource": "https://bonito.pl/produkt/pulapki-myslenia",
+    "stage": "Produkt i strategia",
+    "spine": "Pułapki myślenia",
+    "shortAuthor": "Kahneman",
+    "aspect": 0.707,
+    "palette": [
+      "#20333b",
+      "#f5efe1",
+      "#e84c36"
+    ],
+    "editionNote": "Przekład Piotra Szymczaka.",
+    "cover": {
+      "src": "https://bonito.pl/cache/7/a639e66-pulapki-myslenia-dan_800.webp",
+      "source": "https://bonito.pl/cache/7/a639e66-pulapki-myslenia-dan_800.webp",
+      "provider": "Bonito / Media Rodzina",
+      "attribution": "https://bonito.pl/produkt/pulapki-myslenia",
+      "rightsUrl": "https://bonito.pl/produkt/pulapki-myslenia",
+      "usage": "Okładka wyświetlana bezpośrednio z serwisu dystrybutora.",
+      "alt": "Okładka książki „Pułapki myślenia”. Daniel Kahneman.",
+      "size": [
+        707,
+        1000
+      ],
+      "difference": "Okładka polskiego wydania podanego w katalogu.",
+      "alternative": ""
+    }
+  },
+  {
+    "id": "superinteligencja",
+    "number": 22,
+    "category": "Technologia i AI",
+    "title": "Superinteligencja",
+    "subtitle": "Scenariusze, strategie, zagrożenia",
+    "authors": [
+      "Nick Bostrom"
+    ],
+    "credit": "Authors",
+    "edition": "Wydanie polskie, oprawa miękka",
+    "year": 2023,
+    "isbn": "9788328903272",
+    "publisher": "Helion",
+    "description": "Bostrom analizuje możliwe drogi powstania inteligencji przewyższającej ludzką, konsekwencje jej rozwoju oraz trudności związane z kontrolowaniem celów zaawansowanych systemów AI.",
+    "topics": [
+      "Superinteligencja",
+      "Problem kontroli i zgodności celów",
+      "Ryzyko egzystencjalne"
+    ],
+    "official": "https://helion.pl/ksiazki/superinteligencja-scenariusze-strategie-zagrozenia-nick-bostrom,supivv.htm",
+    "editionSource": "https://www.ateneum.pl/pozycja.php?id=564675",
+    "stage": "Technologia i AI",
+    "spine": "Superinteligencja",
+    "shortAuthor": "Bostrom",
+    "aspect": 0.6996,
+    "palette": [
+      "#eee5ce",
+      "#26241f",
+      "#91763f"
+    ],
+    "editionNote": "Przekład Doroty Konowrockiej-Sawy. Rok wydania tego nakładu według dystrybutora.",
+    "cover": {
+      "src": "https://www.ateneum.pl/phttw/564675_large.jpg?v=1789387718",
+      "source": "https://www.ateneum.pl/phttw/564675_large.jpg?v=1789387718",
+      "provider": "Ateneum / Helion",
+      "attribution": "https://www.ateneum.pl/pozycja.php?id=564675",
+      "rightsUrl": "https://www.ateneum.pl/pozycja.php?id=564675",
+      "usage": "Okładka wyświetlana bezpośrednio z serwisu dystrybutora.",
+      "alt": "Okładka książki „Superinteligencja”. Nick Bostrom.",
+      "size": [
+        326,
+        466
+      ],
+      "difference": "Okładka polskiego wydania podanego w katalogu.",
+      "alternative": ""
+    }
   }
 ]
