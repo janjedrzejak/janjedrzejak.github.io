@@ -26,6 +26,8 @@ ISBN odnosi się do podanego wydania drukowanego. Źródła okładek podano przy
 | 18 | Rok 1984 | George Orwell | Wydanie z opracowaniem, miękka oprawa | 2025 | 9788375179309 |
 | 19 | Nowy wspaniały świat | Aldous Huxley | Wydanie 12, miękka oprawa | 2019 | 9788328708303 |
 | 20 | Błękitna kropka — Człowiek i jego przyszłość w kosmosie | Carl Sagan | Oprawa twarda | 2020 | 9788382020564 |
+| 21 | Pułapki myślenia — O myśleniu szybkim i wolnym | Daniel Kahneman | Wydanie polskie, oprawa miękka | 2026 | 9788368625684 |
+| 22 | Superinteligencja — Scenariusze, strategie, zagrożenia | Nick Bostrom | Wydanie polskie, oprawa miękka | 2023 | 9788328903272 |
 
 ### Profesjonalny właściciel produktu
 
@@ -229,6 +231,29 @@ Carl Sagan opowiada o eksploracji Układu Słonecznego i zastanawia się, co per
 - Zysk i S-ka · 349 × 512 px. [Grafika](https://sklep.zysk.com.pl/media/products/509797b675b9fbef1f6bd16d2d1b3380/images/thumbnail/big_blekitna-kropka-1400.png?lm=1762414499) · [Źródło i uznanie](https://sklep.zysk.com.pl/blekitna-kropka-5593.html)
 - Okładka wyświetlana bezpośrednio z serwisu źródłowego. Grafika wydania podanego w katalogu.
 - Wyświetlany adres. https://sklep.zysk.com.pl/media/products/509797b675b9fbef1f6bd16d2d1b3380/images/thumbnail/big_blekitna-kropka-1400.png?lm=1762414499
+
+
+### Pułapki myślenia
+
+Kahneman zestawia szybkie, intuicyjne myślenie z wolniejszym namysłem. Pokazuje, jak heurystyki i błędy poznawcze wpływają na ocenę ryzyka, osądy i codzienne decyzje.
+
+- Media Rodzina · Wydanie polskie, oprawa miękka · ISBN 9788368625684.
+- [Opis książki](https://www.mediarodzina.pl/produkt/pulapki-myslenia/) · [Źródło wydania](https://bonito.pl/produkt/pulapki-myslenia)
+- Bonito / Media Rodzina · 707 × 1000 px. [Grafika](https://bonito.pl/cache/7/a639e66-pulapki-myslenia-dan_800.webp) · [Źródło i uznanie](https://bonito.pl/produkt/pulapki-myslenia)
+- Okładka wyświetlana bezpośrednio z serwisu dystrybutora. Okładka polskiego wydania podanego w katalogu.
+- Przekład Piotra Szymczaka.
+- Wyświetlany adres. https://bonito.pl/cache/7/a639e66-pulapki-myslenia-dan_800.webp
+
+### Superinteligencja
+
+Bostrom analizuje możliwe drogi powstania inteligencji przewyższającej ludzką, konsekwencje jej rozwoju oraz trudności związane z kontrolowaniem celów zaawansowanych systemów AI.
+
+- Helion · Wydanie polskie, oprawa miękka · ISBN 9788328903272.
+- [Opis książki](https://helion.pl/ksiazki/superinteligencja-scenariusze-strategie-zagrozenia-nick-bostrom,supivv.htm) · [Źródło wydania](https://www.ateneum.pl/pozycja.php?id=564675)
+- Ateneum / Helion · 326 × 466 px. [Grafika](https://www.ateneum.pl/phttw/564675_large.jpg?v=1789387718) · [Źródło i uznanie](https://www.ateneum.pl/pozycja.php?id=564675)
+- Okładka wyświetlana bezpośrednio z serwisu dystrybutora. Okładka polskiego wydania podanego w katalogu.
+- Przekład Doroty Konowrockiej-Sawy. Rok wydania tego nakładu według dystrybutora.
+- Wyświetlany adres. https://www.ateneum.pl/phttw/564675_large.jpg?v=1789387718
 
 
 ## Muzyka
