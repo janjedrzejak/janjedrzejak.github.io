@@ -329,7 +329,7 @@
   const language=(en,polish)=>pl?polish:en;
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
   const hoverable=window.matchMedia("(hover: hover) and (pointer: fine)");
-  const base=new URL(".",document.baseURI);
+  const base=new URL(".",document.currentScript?.src || document.baseURI);
   const items=[
     ["profile-leadership.webp","Digital Leadership","Przywództwo cyfrowe","AI-assisted portrait in a black T-shirt","Portret wspomagany AI w czarnym T-shircie"],
     ["profile-innovation.webp","Industry & Innovation","Przemysł i innowacje","Portrait in industrial workwear","Portret w odzieży roboczej"],
