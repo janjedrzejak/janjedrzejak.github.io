@@ -316,3 +316,91 @@
   // Keep behavior correct if reduced-motion preference changes while the page is open.
   prefersReducedMotion.addEventListener?.("change", () => window.location.reload());
 })();
+
+/* Dynamic Profile */
+(function dynamicProfile(){
+  "use strict";
+  const figure=document.querySelector(".profile-portrait");
+  const frame=figure?.querySelector(".portrait-frame");
+  const original=frame?.querySelector("img");
+  if(!figure||!frame||!original||figure.dataset.dynamicProfile)return;
+  figure.dataset.dynamicProfile="initializing";
+  const pl=document.documentElement.lang==="pl";
+  const language=(en,polish)=>pl?polish:en;
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const hoverable=window.matchMedia("(hover: hover) and (pointer: fine)");
+  const base=new URL(".",document.baseURI);
+  const items=[
+    ["profile-leadership.webp","Digital Leadership","Przywództwo cyfrowe","AI-assisted portrait in a black T-shirt","Portret wspomagany AI w czarnym T-shircie"],
+    ["profile-innovation.webp","Industry & Innovation","Przemysł i innowacje","Portrait in industrial workwear","Portret w odzieży roboczej"],
+    ["profile-conference.webp","Collaboration & Discovery","Współpraca i odkrywanie","Photo from Google Cloud Summit","Zdjęcie z Google Cloud Summit"],
+    ["profile-personal.webp","Beyond Technology","Poza technologią","Monochrome portrait","Portret monochromatyczny"]
+  ];
+  const load=(item)=>new Promise(resolve=>{
+    const img=new Image();
+    const timeout=setTimeout(()=>resolve(null),6000);
+    img.alt=language(item[3],item[4]);
+    img.decoding="async"; img.width=790; img.height=800;
+    img.onload=()=>{clearTimeout(timeout);resolve({img,label:language(item[1],item[2])});};
+    img.onerror=()=>{clearTimeout(timeout);resolve(null);};
+    img.src=new URL("img/"+item[0],base).href;
+  });
+  const start=async()=>{
+    const slides=(await Promise.all(items.map(load))).filter(Boolean);
+    if(!slides.length){delete figure.dataset.dynamicProfile;return;}
+    figure.dataset.dynamicProfile="ready";
+    figure.classList.add("dp-ready");
+    original.remove();
+    const scan=frame.querySelector(".portrait-scan");
+    for(const slide of slides){slide.img.setAttribute("aria-hidden","true");frame.insertBefore(slide.img,scan);}
+    let active=0, timer=0, visible=false, hovered=false, focused=false, paused=false, touch=null;
+    const meta=document.createElement("div");meta.className="dp-meta mono";
+    const count=document.createElement("span");count.className="dp-count";
+    const label=document.createElement("span");meta.append(label,count);
+    const controls=document.createElement("div");controls.className="dp-controls mono";controls.setAttribute("role","group");controls.setAttribute("aria-label",language("Profile photos","Zdjęcia profilowe"));
+    const buttons=slides.map((slide,i)=>{
+      const b=document.createElement("button");b.type="button";b.className="dp-segment";b.setAttribute("aria-label",language("Show photo: ","Pokaż zdjęcie: ")+slide.label);
+      const track=document.createElement("span");track.className="dp-track";const fill=document.createElement("span");fill.className="dp-fill";track.append(fill);b.append(track);
+      b.addEventListener("click",()=>show(i));controls.append(b);return b;
+    });
+    const pause=document.createElement("button");pause.type="button";pause.className="dp-pause";controls.append(pause);
+    const caption=figure.querySelector("figcaption");figure.insertBefore(meta,caption);if(slides.length>1)figure.insertBefore(controls,caption);
+    function updatePause(){
+      pause.disabled=reduced.matches;
+      const isPaused=paused||reduced.matches;
+      pause.textContent=isPaused?language("PLAY","START"):language("PAUSE","PAUZA");
+      pause.setAttribute("aria-label",reduced.matches?language("Autoplay disabled: reduced motion","Automatyczna zmiana wyłączona: ograniczenie animacji"):isPaused?language("Resume slideshow","Wznów pokaz"):language("Pause slideshow","Wstrzymaj pokaz"));
+    }
+    function schedule(){
+      clearTimeout(timer);controls.classList.remove("dp-running");updatePause();
+      if(slides.length<2||paused||reduced.matches||!visible||hovered||focused||document.hidden)return;
+      void controls.offsetWidth;
+      controls.classList.add("dp-running");timer=setTimeout(()=>show(active+1),7000);
+    }
+    function show(i){
+      active=(i+slides.length)%slides.length;
+      slides.forEach((s,j)=>{s.img.classList.toggle("dp-visible",j===active);s.img.setAttribute("aria-hidden",String(j!==active));buttons[j].setAttribute("aria-current",String(j===active));});
+      count.textContent=String(active+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");label.textContent=slides[active].label;
+      schedule();
+    }
+    pause.addEventListener("click",()=>{paused=!paused;schedule();});
+    figure.addEventListener("pointerenter",()=>{if(hoverable.matches){hovered=true;schedule();}});
+    figure.addEventListener("pointerleave",()=>{hovered=false;schedule();});
+    figure.addEventListener("focusin",()=>{focused=true;schedule();});
+    figure.addEventListener("focusout",e=>{if(!figure.contains(e.relatedTarget)){focused=false;schedule();}});
+    controls.addEventListener("keydown",e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();show(active+(e.key==="ArrowRight"?1:-1));buttons[active].focus();}});
+    frame.addEventListener("pointerdown",e=>{if(e.pointerType==="touch")touch={x:e.clientX,y:e.clientY};});
+    frame.addEventListener("pointerup",e=>{if(!touch)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;touch=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.5)show(active+(dx<0?1:-1));});
+    frame.addEventListener("pointercancel",()=>{touch=null;});
+    document.addEventListener("visibilitychange",schedule);
+    reduced.addEventListener?.("change",schedule);
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(entries=>{visible=entries[0].isIntersecting&&entries[0].intersectionRatio>=.3;schedule();},{threshold:[0,.3]}).observe(figure);
+    }else{visible=true;}
+    show(0);
+  };
+  if("IntersectionObserver" in window){
+    const lazy=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){lazy.disconnect();start();}},{rootMargin:"400px"});
+    lazy.observe(figure);
+  }else{start();}
+})();
